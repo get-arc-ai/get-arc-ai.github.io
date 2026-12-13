@@ -82,7 +82,7 @@
     <div class="tag">PERSONAL AI · RUNS ON <b>YOUR</b> PC</div>
     <h1>Your own AI.<br><em>On your own PC.</em></h1>
     <p class="lead">ARC is an AI assistant with a live sci-fi dashboard. It chats, thinks with 3 brains on hard questions, builds websites and tests them itself, and finds you paid work. It runs on free AI.</p>
-    <div class="cta"><a class="btn" href="#plans">Download free</a><a class="btn ghost" href="#features">See what it does</a></div>
+    <div class="cta"><a class="btn" id="dlHero" href="#plans">Download free</a><a class="btn ghost" href="#features">See what it does</a></div>
     <p class="small">Windows 10/11 · one-click installer · free to start</p>
 
     <div class="shot" aria-label="ARC dashboard preview">
@@ -168,7 +168,7 @@ const LINKS = {
   discord: '',  // your support Discord invite
 };
 const okUrl = (u) => /^https:\/\//i.test(u || '');
-for (const [id, url, label] of [['dlFree', LINKS.free, 'Download free'], ['dlFree2', LINKS.free, 'Download free'], ['goPro', LINKS.pro, 'Go Pro']]) {
+for (const [id, url, label] of [['dlHero', LINKS.free, 'Download free'], ['dlFree', LINKS.free, 'Download free'],['dlFree2', LINKS.free, 'Download free'], ['goPro', LINKS.pro, 'Go Pro']]) {
   const b = document.getElementById(id); if (!b) continue;
   if (okUrl(url)) { b.href = url; b.rel = 'noopener'; b.textContent = label; }
   else { b.removeAttribute('href'); b.classList.add('soon'); b.textContent = 'Coming soon'; }
