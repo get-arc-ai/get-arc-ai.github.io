@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARC · your own AI, on your own PC</title>
+<meta name="description" content="ARC is a personal AI assistant that runs on your own Windows PC. Smart chat with 3-brain thinking, a website builder that tests its own work, a live HUD dashboard and a spider that reads with you. Free to start.">
+<meta property="og:title" content="ARC · your own AI, on your own PC">
+<meta property="og:description" content="Smart AI chat, a site builder that tests its own work, a live HUD and a spider that reads with you. Runs on free AI. Windows 10/11.">
+<style>
+  :root { --A: #2f6bff; --A2: #7ea6ff; --A3: #a9c4ff; --R: #ff2a3d; --bg: #03050b; --text: #e6edf7; --muted: #8b98ad; --line: rgba(47,107,255,.22); }
+  * { box-sizing: border-box; }
+  html, body { scrollbar-width: none; } ::-webkit-scrollbar { display: none; }
+  body { margin: 0; color: var(--text); font: 16px/1.65 Inter, "Segoe UI", system-ui, sans-serif; background: var(--bg); overflow-x: hidden; }
+  a { color: var(--A3); }
+  #crawl { position: fixed; inset: 0; z-index: 5; pointer-events: none; }
+  .grid { position: fixed; inset: 0; z-index: -1; background: radial-gradient(ellipse 70% 45% at 50% 0%, rgba(47,107,255,.22), transparent 70%), radial-gradient(ellipse 40% 30% at 85% 30%, rgba(255,42,61,.10), transparent 70%), linear-gradient(rgba(47,107,255,.05) 1px, transparent 1px) 0 0/100% 34px, linear-gradient(90deg, rgba(47,107,255,.04) 1px, transparent 1px) 0 0/34px 100%; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 22px; }
+  nav { display: flex; align-items: center; gap: 12px; padding: 20px 0; font: 800 20px ui-monospace, Consolas, monospace; letter-spacing: .35em; }
+  nav .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--R); box-shadow: 0 0 14px var(--R); animation: blink 1.6s infinite; }
+  @keyframes blink { 50% { opacity: .35; } }
+  nav .sp { flex: 1; } nav a.lnk { font: 600 14px Inter, "Segoe UI", sans-serif; letter-spacing: 0; color: var(--muted); text-decoration: none; margin-right: 14px; } nav a.lnk:hover { color: #fff; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; border-radius: 12px; font: 700 16px Inter, "Segoe UI", sans-serif; color: #fff; background: linear-gradient(180deg, #4b80ff, var(--A)); text-decoration: none; border: 1px solid rgba(169,196,255,.4); box-shadow: 0 10px 30px -10px var(--A); transition: transform .15s, box-shadow .15s; cursor: pointer; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 36px -10px var(--A); }
+  .btn.red { background: linear-gradient(180deg, #ff5263, var(--R)); border-color: rgba(255,179,186,.4); box-shadow: 0 10px 30px -10px var(--R); }
+  .btn.ghost { background: transparent; border-color: var(--line); box-shadow: none; }
+  .btn.soon { background: rgba(139,152,173,.15); color: var(--muted); box-shadow: none; pointer-events: none; border-color: transparent; }
+  .hero { text-align: center; padding: 80px 0 50px; }
+  .tag { display: inline-block; font: 600 12px ui-monospace, Consolas, monospace; letter-spacing: .25em; color: var(--A3); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; margin-bottom: 26px; }
+  .tag b { color: var(--R); }
+  h1 { font: 800 clamp(40px, 7vw, 78px)/1.02 "Segoe UI", Inter, sans-serif; letter-spacing: -.02em; margin: 0 0 20px; }
+  h1 em { font-style: normal; background: linear-gradient(90deg, var(--A3), var(--A) 50%, var(--R)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { font-size: 19px; color: #c4cfdf; max-width: 660px; margin: 0 auto 32px; }
+  .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .small { color: var(--muted); font-size: 13px; margin-top: 14px; }
+  .shot { margin: 56px auto 0; max-width: 980px; border-radius: 18px; border: 1px solid var(--line); background: linear-gradient(180deg, rgba(14,22,40,.9), rgba(5,8,16,.95)); box-shadow: 0 40px 90px -30px rgba(47,107,255,.45); overflow: hidden; }
+  .shot .bar { display: flex; gap: 7px; padding: 12px 14px; border-bottom: 1px solid var(--line); } .shot .bar i { width: 11px; height: 11px; border-radius: 50%; background: #1d2740; } .shot .bar i:first-child { background: var(--R); }
+  .shot .body { display: grid; grid-template-columns: 170px 1fr 260px; min-height: 300px; text-align: left; }
+  .shot .side { border-right: 1px solid var(--line); padding: 16px; font: 600 12px ui-monospace, monospace; letter-spacing: .2em; color: var(--muted); display: flex; flex-direction: column; gap: 14px; }
+  .shot .side .on { color: #fff; border-left: 2px solid var(--R); padding-left: 8px; }
+  .shot .mid { padding: 22px; } .shot .mid h4 { margin: 0 0 6px; font-size: 26px; } .shot .mid h4 span { color: var(--R); }
+  .shot .term { font: 600 12.5px ui-monospace, monospace; color: var(--A3); border: 1px solid var(--line); border-left: 3px solid var(--A); border-radius: 8px; padding: 8px 12px; margin: 12px 0; background: rgba(0,0,0,.35); }
+  .shot .term b { color: var(--R); font-weight: 600; }
+  .shot .stats { display: flex; gap: 26px; margin-top: 16px; } .shot .stats div b { display: block; font-size: 24px; } .shot .stats div span { font-size: 11px; color: var(--muted); letter-spacing: .15em; text-transform: uppercase; }
+  .shot .chat { border-left: 1px solid var(--line); padding: 14px; font-size: 13px; display: flex; flex-direction: column; gap: 10px; }
+  .shot .chat .u { align-self: flex-end; background: #1a2440; padding: 7px 11px; border-radius: 12px 12px 3px 12px; }
+  .shot .chat .a { background: rgba(47,107,255,.1); border: 1px solid var(--line); padding: 8px 11px; border-radius: 12px 12px 12px 3px; }
+  .shot .chat .fu { display: flex; flex-wrap: wrap; gap: 6px; } .shot .chat .fu span { border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px; font-size: 11px; color: var(--A3); }
+  h2 { font: 800 clamp(28px, 4vw, 40px)/1.1 "Segoe UI", Inter, sans-serif; text-align: center; margin: 100px 0 10px; letter-spacing: -.01em; }
+  .h2sub { text-align: center; color: var(--muted); margin: 0 0 36px; }
+  .feats { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+  .f { position: relative; border: 1px solid var(--line); border-radius: 16px; padding: 22px; background: linear-gradient(180deg, rgba(14,22,40,.75), rgba(6,10,20,.85)); transition: border-color .2s, transform .2s; }
+  .f:hover { border-color: rgba(47,107,255,.6); transform: translateY(-3px); }
+  .f::before { content: ""; position: absolute; top: -1px; left: 18px; width: 40px; height: 2px; background: var(--R); box-shadow: 0 0 10px var(--R); }
+  .f h3 { font-size: 18px; margin: 8px 0 6px; } .f p { margin: 0; color: #aebad0; font-size: 15px; } .f .ic { font-size: 26px; }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; counter-reset: s; }
+  .steps div { border: 1px solid var(--line); border-radius: 16px; padding: 22px; background: rgba(8,12,24,.7); }
+  .steps div::before { counter-increment: s; content: "0" counter(s); font: 800 30px ui-monospace, monospace; color: var(--A); display: block; margin-bottom: 4px; }
+  .cmp { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .cmp th, .cmp td { padding: 13px 14px; border-bottom: 1px solid var(--line); text-align: left; }
+  .cmp th { font: 600 12px ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); } .cmp td:nth-child(2) { color: var(--A3); font-weight: 600; }
+  .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; max-width: 800px; margin: 0 auto; }
+  .plan { border: 1px solid var(--line); border-radius: 18px; padding: 26px; background: rgba(8,12,24,.8); }
+  .plan.pro { border-color: rgba(255,42,61,.55); box-shadow: 0 0 40px -14px var(--R); }
+  .plan h3 { margin: 0; font: 700 14px ui-monospace, monospace; letter-spacing: .25em; color: var(--muted); } .plan .p { font-size: 40px; font-weight: 800; margin: 6px 0 10px; } .plan .p small { font-size: 15px; color: var(--muted); font-weight: 500; }
+  .plan ul { padding-left: 18px; color: #c4cfdf; margin: 0 0 20px; } .plan li { margin: 4px 0; }
+  .faq details { border: 1px solid var(--line); border-radius: 12px; padding: 15px 18px; margin-bottom: 10px; background: rgba(8,12,24,.65); }
+  .faq summary { cursor: pointer; font-weight: 600; } .faq p { color: #aebad0; margin: 10px 0 0; }
+  .end { text-align: center; padding: 90px 0 70px; }
+  footer { text-align: center; color: var(--muted); font-size: 12.5px; padding: 0 0 40px; line-height: 1.8; }
+  @media (max-width: 760px) { .shot .body { grid-template-columns: 1fr; } .shot .side, .shot .chat { display: none; } nav a.lnk { display: none; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } #crawl { display: none; } }
+</style>
+</head>
+<body>
+<div class="grid"></div>
+<canvas id="crawl" aria-hidden="true"></canvas>
+<div class="wrap">
+  <nav><span class="dot"></span>ARC<span class="sp"></span><a class="lnk" href="#features">Features</a><a class="lnk" href="#plans">Plans</a><a class="lnk" href="#faq">FAQ</a><a class="btn" href="#plans" style="padding:9px 18px;font-size:14px">Get ARC</a></nav>
+
+  <section class="hero">
+    <div class="tag">PERSONAL AI · RUNS ON <b>YOUR</b> PC</div>
+    <h1>Your own AI.<br><em>On your own PC.</em></h1>
+    <p class="lead">ARC is an AI assistant with a live sci-fi dashboard. It chats, thinks with 3 brains on hard questions, builds websites and tests them itself, and finds you paid work. It runs on free AI.</p>
+    <div class="cta"><a class="btn" href="#plans">Download free</a><a class="btn ghost" href="#features">See what it does</a></div>
+    <p class="small">Windows 10/11 · one-click installer · free to start</p>
+
+    <div class="shot" aria-label="ARC dashboard preview">
+      <div class="bar"><i></i><i></i><i></i></div>
+      <div class="body">
+        <div class="side"><span>CHAT</span><span class="on">HOME</span><span>JOBS</span><span>MONEY</span><span>PC</span></div>
+        <div class="mid"><h4>Good evening, <span>boss.</span></h4><div style="color:var(--muted);font-size:14px">2 open leads · money goal 40% · free AI ready</div>
+          <div class="term"><b>ARC://</b> scan leads ........ 2 open ▌</div>
+          <div class="stats"><div><b>$400</b><span>Saved</span></div><div><b>$150</b><span>This week</span></div><div><b>2</b><span>Open leads</span></div></div></div>
+        <div class="chat"><div class="u">Should I raise my prices?</div><div class="a">Yes, a little. Your last 3 jobs sold out in a day, so the demand is there…</div><div class="fu"><span>How much more? ↗</span><span>Write my price post ↗</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <h2 id="features">What ARC does</h2>
+  <p class="h2sub">One app. Everything in one dashboard.</p>
+  <div class="feats">
+    <div class="f"><div class="ic">💬</div><h3>Smart AI chat</h3><p>Ask anything: homework, code, writing, ideas. Hard questions get 3 AI brains and a judge that picks the best answer. A second brain double-checks for mistakes.</p></div>
+    <div class="f"><div class="ic">🌐</div><h3>Builds websites and games</h3><p>Ask for a site or a browser game. ARC writes it, opens it in a real browser, clicks every button, fixes what broke, and shows you a live preview.</p></div>
+    <div class="f"><div class="ic">🕷</div><h3>A spider that reads with you</h3><p>A tech spider crawls your dashboard, scans things on its own, and walks along ARC's answers, lighting up the key words as he types.</p></div>
+    <div class="f"><div class="ic">🎨</div><h3>Red, blue or black</h3><p>One click recolors the whole app: dashboard, chat, charts and the spider.</p></div>
+    <div class="f"><div class="ic">🧠</div><h3>Remembers you</h3><p>Your goals, your leads, what you like. Answers use your real info, not generic advice. Each answer ends with smart follow-up buttons.</p></div>
+    <div class="f"><div class="ic">💼</div><h3>Finds paid work</h3><p>Checks Roblox DevForum hiring posts and drafts a reply for each one. You read it and send it yourself.</p></div>
+    <div class="f"><div class="ic">💰</div><h3>Money tools</h3><p>A money goal, a lead board, a payment tracker and a price helper for freelancers.</p></div>
+    <div class="f"><div class="ic">🛡</div><h3>Private and safe</h3><p>Your chats and notes stay in a folder on your PC. ARC never types passwords, never spends money, and never sends messages for you: it drafts, you send.</p></div>
+  </div>
+
+  <h2>Install in 3 steps</h2>
+  <p class="h2sub">No setup skills needed.</p>
+  <div class="steps">
+    <div><b>Download ARC-Setup.exe</b><p style="color:#aebad0;margin:6px 0 0">One small file.</p></div>
+    <div><b>Double-click it</b><p style="color:#aebad0;margin:6px 0 0">It installs everything it needs by itself. If Windows shows a blue box, click "More info" then "Run anyway".</p></div>
+    <div><b>Type your name</b><p style="color:#aebad0;margin:6px 0 0">Pick the free built-in AI or add free keys for more speed. Done.</p></div>
+  </div>
+
+  <h2>Why not just a normal AI app?</h2>
+  <p class="h2sub">ARC is not trying to beat ChatGPT or Claude at everything. It's built for you.</p>
+  <table class="cmp">
+    <tr><th></th><th>ARC</th><th>Typical AI chat app</th></tr>
+    <tr><td>Where your chats are saved</td><td>A folder on your PC</td><td>Their servers</td></tr>
+    <tr><td>Builds and tests websites for you</td><td>Yes, in a real browser</td><td>Writes code, you test it</td></tr>
+    <tr><td>Knows your goals and leads</td><td>Yes</td><td>Sometimes</td></tr>
+    <tr><td>Offline AI option</td><td>Yes (slower than cloud)</td><td>Usually no</td></tr>
+    <tr><td>Finds gigs + drafts replies</td><td>Yes</td><td>No</td></tr>
+    <tr><td>Live HUD dashboard</td><td>Yes</td><td>No</td></tr>
+  </table>
+
+  <h2 id="plans">Pick your plan</h2>
+  <p class="h2sub">Start free. Upgrade when you want full power.</p>
+  <div class="plans">
+    <div class="plan"><h3>FREE</h3><div class="p">$0</div>
+      <ul><li>Full AI chat + memory</li><li>Website and game builder</li><li>Live dashboard, spider, 3 colors</li><li>Code runner</li><li>3 gig replies a day</li></ul>
+      <a class="btn" id="dlFree" href="#plans">Download free</a></div>
+    <div class="plan pro"><h3>PRO</h3><div class="p">$10<small>/month</small></div>
+      <ul><li>Everything in Free</li><li>Max brain + 3-brain deep thinking</li><li>Deep research with sources</li><li>Background jobs</li><li>Unlimited gig replies + game tips</li></ul>
+      <a class="btn red" id="goPro" href="#plans">Go Pro</a></div>
+  </div>
+  <p class="small" style="text-align:center">Cancel any time. Pro is a key you paste in Settings → Plan.</p>
+
+  <h2 id="faq">Questions</h2>
+  <div class="faq" style="max-width:800px;margin:0 auto">
+    <details><summary>Do I need to pay for AI?</summary><p>No. ARC runs on free AI (a built-in offline brain, plus free tiers like Groq and Google Gemini if you add free keys). Free tiers have daily limits; ARC switches brains when one is busy.</p></details>
+    <details><summary>Is it as smart as ChatGPT or Claude?</summary><p>Not at everything. Top paid AIs are better at very hard problems. ARC is strong for everyday questions and code it tests itself, it knows your own info, and it's free.</p></details>
+    <details><summary>Is it hard to install?</summary><p>Download ARC-Setup.exe and double-click it. It installs what it needs (including Node.js) by itself. The free offline brain is a one-time 2.5-5 GB download.</p></details>
+    <details><summary>Why does Windows show a blue warning?</summary><p>Windows shows it for apps from small makers that haven't paid for a certificate. Click "More info", then "Run anyway". It only shows once.</p></details>
+    <details><summary>Does it work on Mac or phone?</summary><p>Windows 10/11 for now. You can open your own ARC from your phone over a private link.</p></details>
+    <details><summary>Can it post or send messages for me?</summary><p>No. It writes drafts and you send them. It never types passwords and never spends money.</p></details>
+    <details><summary>What if I cancel Pro?</summary><p>You keep the app and drop back to Free. Your chats and notes stay.</p></details>
+  </div>
+
+  <section class="end">
+    <h2 style="margin-top:0">Get your own AI today.</h2>
+    <p class="h2sub">Free to start. Installs in about 10 minutes.</p>
+    <a class="btn" id="dlFree2" href="#plans">Download free</a>
+  </section>
+  <footer>ARC is an independent project. Not made by or connected to Marvel, Disney, Roblox, OpenAI, Anthropic, Google or any AI company.<br><a href="terms.html">Terms, refunds and privacy</a><span id="supWrap" hidden> · <a id="supLink" href="#" target="_blank" rel="noopener">Support Discord</a></span></footer>
+</div>
+<script>
+/* ===== EDIT THESE 3 LINKS (https only). Empty = the button shows "Coming soon". ===== */
+const LINKS = {
+  free: '',     // link to ARC-Setup.exe (for example your GitHub Releases download link)
+  pro: '',      // your Gumroad / Lemon Squeezy product link
+  discord: '',  // your support Discord invite
+};
+const okUrl = (u) => /^https:\/\//i.test(u || '');
+for (const [id, url, label] of [['dlFree', LINKS.free, 'Download free'], ['dlFree2', LINKS.free, 'Download free'], ['goPro', LINKS.pro, 'Go Pro']]) {
+  const b = document.getElementById(id); if (!b) continue;
+  if (okUrl(url)) { b.href = url; b.rel = 'noopener'; b.textContent = label; }
+  else { b.removeAttribute('href'); b.classList.add('soon'); b.textContent = 'Coming soon'; }
+}
+if (okUrl(LINKS.discord)) { document.getElementById('supLink').href = LINKS.discord; document.getElementById('supWrap').hidden = false; }
+
+/* ===== the ARC spider crawls the page and lights up words (like in the app) ===== */
+(() => {
+  const cv = document.getElementById('crawl'), g = cv.getContext('2d');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let W, H, dpr; const fit = () => { dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); }; fit(); addEventListener('resize', fit);
+  const sp = { x: W * .2, y: H * .5, h: 0, tx: W * .5, ty: H * .4 }, LEGS = [], hl = [];
+  for (let i = 0; i < 8; i++) LEGS.push({ off: (i < 4 ? -1 : 1) * (0.55 + (i % 4) * 0.42), foot: null, t: 1, grp: i % 2 });
+  let mx = -1, my = -1, lastMove = 0;
+  addEventListener('pointermove', (e) => { mx = e.clientX; my = e.clientY; lastMove = performance.now(); }, { passive: true });
+  const words = () => { const out = []; for (const el of document.querySelectorAll('h1, h2, h3, .lead, .f p, .plan li')) { const r = el.getBoundingClientRect(); if (r.bottom < 40 || r.top > H - 40) continue;
+    const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), rg = document.createRange(); for (let n; (n = tw.nextNode());) for (const m of n.data.matchAll(/\S{5,}/g)) { rg.setStart(n, m.index); rg.setEnd(n, m.index + m[0].length); const q = rg.getBoundingClientRect(); if (q.width && q.top > 40 && q.bottom < H - 20) out.push(q); if (out.length > 120) return out; } } return out; };
+  let pickAt = 0;
+  function tick(now) {
+    if (mx >= 0 && now - lastMove < 2500) { sp.tx = mx - 60; sp.ty = my + 40; }
+    else if (now > pickAt || Math.hypot(sp.tx - sp.x, sp.ty - sp.y) < 8) { const ws = words(); if (ws.length) { const w = ws[Math.floor(Math.random() * ws.length)]; sp.tx = w.left + w.width / 2; sp.ty = w.top + w.height / 2 + 4; sp.target = w; } pickAt = now + 3500; }
+    const dx = sp.tx - sp.x, dy = sp.ty - sp.y, d = Math.hypot(dx, dy), k = Math.min(.06, 2.6 / Math.max(d, 1));
+    const ox = sp.x, oy = sp.y; sp.x += dx * k; sp.y += dy * k; const vx = sp.x - ox, vy = sp.y - oy, spd = Math.hypot(vx, vy);
+    if (spd > .2) { const want = Math.atan2(vy, vx); sp.h += ((want - sp.h + Math.PI * 3) % (Math.PI * 2) - Math.PI) * .08; }
+    if (sp.target && d < 10) { hl.push({ r: sp.target, born: now, red: Math.random() < .35 }); sp.target = null; if (hl.length > 14) hl.shift(); }
+    g.clearRect(0, 0, W, H);
+    for (const h of hl) { const a = Math.max(0, 1 - (now - h.born) / 3000); if (!a) continue; const c = h.red ? '255,42,61' : '47,107,255', r = h.r;
+      g.fillStyle = `rgba(${c},${.14 * a})`; g.fillRect(r.left - 2, r.top - 1, r.width + 4, r.height + 2); g.fillStyle = `rgba(${c},${.95 * a})`; g.shadowColor = `rgb(${c})`; g.shadowBlur = 8; g.fillRect(r.left - 2, r.bottom + 1, r.width + 4, 2); g.shadowBlur = 0; }
+    const L = 80, reach = L * .82, busy = [0, 0]; LEGS.forEach(l => { if (l.t < 1) busy[l.grp]++; });
+    g.lineCap = 'round';
+    for (const l of LEGS) {
+      const a = sp.h + l.off, ideal = { x: sp.x + Math.cos(a) * reach + vx * 8, y: sp.y + Math.sin(a) * reach * .8 + vy * 8 };
+      if (!l.foot) l.foot = { ...ideal };
+      const far = Math.hypot(l.foot.x - ideal.x, l.foot.y - ideal.y);
+      if (l.t >= 1 && (far > L * .75 || (far > L * .32 && busy[1 - l.grp] === 0))) { l.from = { ...l.foot }; l.to = ideal; l.t = 0; busy[l.grp]++; }
+      if (l.t < 1) { l.t = Math.min(1, l.t + (far > L * .75 ? .3 : .14)); const e = l.t * l.t * (3 - 2 * l.t); l.foot = { x: l.from.x + (l.to.x - l.from.x) * e, y: l.from.y + (l.to.y - l.from.y) * e }; l.lift = Math.sin(l.t * Math.PI); } else l.lift = 0;
+      const hip = { x: sp.x + Math.cos(a) * 6, y: sp.y + Math.sin(a) * 5 }, fx = l.foot.x, fy = l.foot.y - l.lift * 8, ddx = fx - hip.x, ddy = fy - hip.y, dd = Math.hypot(ddx, ddy) || 1;
+      const knee = { x: hip.x + ddx * .45, y: hip.y + ddy * .45 - dd * .45 - 6 };
+      g.strokeStyle = 'rgba(126,166,255,.85)'; g.shadowColor = '#2f6bff'; g.shadowBlur = 6; g.lineWidth = 2;
+      g.beginPath(); g.moveTo(hip.x, hip.y); g.lineTo(knee.x, knee.y); g.stroke(); g.lineWidth = 1.4; g.beginPath(); g.moveTo(knee.x, knee.y); g.lineTo(fx, fy); g.stroke();
+      g.fillStyle = '#ff2a3d'; g.beginPath(); g.arc(fx, fy, 1.8, 0, 7); g.fill(); g.shadowBlur = 0;
+    }
+    g.save(); g.translate(sp.x, sp.y); g.rotate(sp.h);
+    const gr = g.createRadialGradient(-2, -2, 1, 0, 0, 11); gr.addColorStop(0, '#2b3d66'); gr.addColorStop(1, '#03050b');
+    g.fillStyle = gr; g.strokeStyle = '#2f6bff'; g.lineWidth = 1.5; g.shadowColor = '#2f6bff'; g.shadowBlur = 14; g.beginPath(); g.ellipse(-3, 0, 11, 8, 0, 0, 7); g.fill(); g.stroke();
+    g.beginPath(); g.ellipse(9, 0, 6, 5.5, 0, 0, 7); g.fill(); g.stroke(); g.shadowBlur = 10; g.shadowColor = '#ff2a3d'; g.fillStyle = '#ff2a3d'; g.beginPath(); g.arc(12, 0, 2.2, 0, 7); g.fill(); g.restore(); g.shadowBlur = 0;
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
